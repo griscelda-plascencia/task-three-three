@@ -14,19 +14,22 @@ public class ThreeThree {
         System.out.println("Now, provide the character to be checked in: ");
         String character = scanner.next().toLowerCase();
 
-        if (character.length() != 1) {
-            System.out.println("Please enter exactly one character.");
-            return;
+        if (toBeVerified.isEmpty())
+            throw new RuntimeException("Expected character does not exist in the string");
+        else {
+            if (character.length() != 1) {
+                System.out.println("Please enter exactly one character.");
+                return;
+            }
+            do {
+                if (toBeVerified.charAt(index) == character.charAt(0))
+                    counter++;
+
+                index++;
+
+            } while (index < toBeVerified.length());
+
+            System.out.println(character + " appears " + counter + " time(s) in " + toBeVerified + " string");
         }
-        do {
-            if (toBeVerified.charAt(index) == character.charAt(0))
-                counter++;
-
-            index++;
-
-        } while (index < toBeVerified.length());
-
-        System.out.println(character+" appears "+counter+" time(s) in "+toBeVerified+" string");
-
     }
 }
